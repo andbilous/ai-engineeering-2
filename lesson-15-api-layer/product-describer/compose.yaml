@@ -1,0 +1,16 @@
+# Now: only Redis, so you can run the backend locally with real Redis instead of fakeredis.
+#     docker compose up -d redis        then in .env: USE_FAKEREDIS=0
+# TODO 7: add the api service so that `docker compose up` starts everything: env_file: .env,
+# REDIS_URL=redis://redis:6379/0 and USE_FAKEREDIS=0, depends_on redis with condition: service_healthy.
+# data/ lies outside backend/, so build with context: . and dockerfile: backend/Dockerfile
+# (or mount data/ as a volume and set PRODUCTS_PATH).
+services:
+  redis:
+    image: redis:8
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
