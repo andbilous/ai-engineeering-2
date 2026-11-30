@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { getProducts } from "./api.js";
+import BugsHero from "./components/BugsHero.jsx";
 import CatalogTab from "./components/CatalogTab.jsx";
 import ChecksTab from "./components/ChecksTab.jsx";
 import ErrorBanner from "./components/ErrorBanner.jsx";
 import ProductTab from "./components/ProductTab.jsx";
-import TasksTab from "./components/TasksTab.jsx";
 
 const KEYS = [
   { value: "dev-key-1", label: "Олена (dev-key-1)" },
@@ -15,7 +15,6 @@ const KEYS = [
 ];
 
 const TABS = [
-  { id: "tasks", label: "Завдання" },
   { id: "product", label: "Товар" },
   { id: "catalog", label: "Каталог" },
   { id: "checks", label: "Перевірки" },
@@ -23,7 +22,7 @@ const TABS = [
 
 export default function App() {
   const [apiKey, setApiKey] = useState("dev-key-1");
-  const [tab, setTab] = useState("tasks");
+  const [tab, setTab] = useState("product");
   const [products, setProducts] = useState([]);
   const [error, setError] = useState(null);
 
@@ -37,6 +36,11 @@ export default function App() {
         <div>
           <h1>Описи товарів</h1>
           <p className="muted">адмінка магазину · генерація через LLM</p>
+          <p className="intro">
+            Інтернет-магазин продає навушники, кавоварки, рюкзаки та ще кілька десятків товарів. Писати опис для кожної
+            картки вручну довго, тому менеджери обирають товар, а сервіс складає опис з його характеристик. Можна
+            отримати один опис, попросити інший варіант або згенерувати описи для всього каталогу.
+          </p>
         </div>
         <label className="key-picker">
           <span>Менеджер (X-API-Key)</span>
@@ -50,6 +54,8 @@ export default function App() {
         </label>
       </header>
 
+      <BugsHero />
+
       <nav className="tabs">
         {TABS.map((t) => (
           <button key={t.id} className={`tab ${tab === t.id ? "tab-active" : ""}`} onClick={() => setTab(t.id)}>
@@ -59,7 +65,6 @@ export default function App() {
       </nav>
 
       <ErrorBanner error={error} />
-      {tab === "tasks" && <TasksTab />}
       {tab === "product" && <ProductTab apiKey={apiKey} products={products} />}
       {tab === "catalog" && <CatalogTab apiKey={apiKey} products={products} />}
       {tab === "checks" && <ChecksTab apiKey={apiKey} products={products} />}
