@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { describe, explain } from "../api.js";
 
-// Two experiments for TODO 2 (async) and TODO 5 (rate limit). Each one spends real model calls.
+// Two load experiments. Each one spends real model calls.
 export default function ChecksTab({ apiKey, products }) {
   const [parallel, setParallel] = useState(null);
   const [burst, setBurst] = useState(null);
@@ -53,8 +53,7 @@ export default function ChecksTab({ apiKey, products }) {
       <section className="card">
         <h2>5 запитів паралельно</h2>
         <p className="muted">
-          Браузер шле 5 запитів одночасно (fresh=true, щоб кеш не сховав виклик моделі). Якщо сервер обслуговує їх по
-          одному, кожен наступний чекає попереднього: смужки різної довжини, а загальний час ≈ сумі. Після TODO 2 вони мають стати паралельними.
+          П'ять менеджерів одночасно просять новий опис. Кожна смужка — час одного з них від натискання до відповіді.
         </p>
         <button className="primary" disabled={busy || !products.length} onClick={runParallel}>
           Запустити
@@ -87,8 +86,7 @@ export default function ChecksTab({ apiKey, products }) {
       <section className="card">
         <h2>12 запитів поспіль</h2>
         <p className="muted">
-          Один ключ, один товар, 12 запитів підряд. Після TODO 5 запит №11 має отримати 429 з Retry-After, а після
-          TODO 4 більшість відповідей прийде з кешу.
+          Один менеджер 12 разів підряд генерує опис того самого товару.
         </p>
         <button className="primary" disabled={busy || !products.length} onClick={runBurst}>
           Запустити

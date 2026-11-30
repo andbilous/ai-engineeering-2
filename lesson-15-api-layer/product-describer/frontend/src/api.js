@@ -94,7 +94,7 @@ export function explain(err) {
     case 0:
       return { title: "Бекенд не відповідає", hint: "Запустіть: cd backend && uvicorn app.main:app --reload --port 8000" };
     case 501:
-      return { title: `Ще не реалізовано: TODO ${d?.todo ?? "?"}`, hint: d?.where ?? "", todo: true };
+      return { title: "Ще не реалізовано", hint: "", todo: true };
     case 401:
       return { title: "401: доступ заборонено", hint: "Оберіть інший API-ключ угорі" };
     case 422:

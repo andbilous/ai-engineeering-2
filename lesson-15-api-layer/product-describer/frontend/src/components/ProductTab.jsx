@@ -118,7 +118,7 @@ export default function ProductTab({ apiKey, products }) {
         <div className="actions">
           <button className="primary" disabled={busy} onClick={() => runPlain(false)}>Згенерувати</button>
           <button disabled={busy} onClick={runStream}>Стрімом</button>
-          <button disabled={busy || !result} onClick={() => runPlain(true)} title="fresh=true: обійти кеш">Ще варіант</button>
+          <button disabled={busy || !result} onClick={() => runPlain(true)} title="інший варіант опису">Ще варіант</button>
           {abortRef.current && <button className="ghost" onClick={() => abortRef.current.abort()}>Зупинити</button>}
         </div>
       </section>

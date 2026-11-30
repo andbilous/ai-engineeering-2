@@ -20,7 +20,7 @@ class Product(BaseModel):
 
 class DescribeRequest(BaseModel):
     product: Product
-    fresh: bool = Field(False, description="«Ще варіант»: згенерувати заново, не беручи відповідь з кешу")
+    fresh: bool = Field(False, description="«Ще варіант»")
 
 
 class Usage(BaseModel):
