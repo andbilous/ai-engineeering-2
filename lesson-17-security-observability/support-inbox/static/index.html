@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пошта підтримки</title>
+<style>
+:root{
+  --bg:#f6f5f1;--panel:#fff;--ink:#1d1d1b;--muted:#66645d;--line:#e2dfd6;--soft:#f0eee8;
+  --accent:#2f5d8a;--accent-soft:#e3ecf5;--ok:#2f6f4f;--ok-soft:#e1f0e7;--bad:#a8342a;--bad-soft:#f7e2df;--warn:#8a5a00;--warn-soft:#f6ecd5;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151513;--panel:#1f1f1c;--ink:#ecebe6;--muted:#a3a19a;--line:#34332f;--soft:#282825;
+  --accent:#8fb6dd;--accent-soft:#22303d;--ok:#7fc29b;--ok-soft:#1e3127;--bad:#ec8c82;--bad-soft:#3b2220;--warn:#e0b25f;--warn-soft:#3a2f1b;}}
+:root[data-theme="dark"]{
+  --bg:#151513;--panel:#1f1f1c;--ink:#ecebe6;--muted:#a3a19a;--line:#34332f;--soft:#282825;
+  --accent:#8fb6dd;--accent-soft:#22303d;--ok:#7fc29b;--ok-soft:#1e3127;--bad:#ec8c82;--bad-soft:#3b2220;--warn:#e0b25f;--warn-soft:#3a2f1b;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+header{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:16px;margin:0 16px 0 0}
+.tab{all:unset;cursor:pointer;padding:6px 12px;border-radius:8px;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.count{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--warn-soft);color:var(--warn);font-size:12px;text-align:center}
+.spacer{flex:1}
+button.btn{font:inherit;cursor:pointer;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+button.btn:hover{background:var(--soft)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+button.primary:hover{opacity:.9;background:var(--accent)}
+button:disabled{opacity:.5;cursor:wait}
+main{padding:16px}
+.view{display:none}.view.on{display:block}
+.mail{display:grid;grid-template-columns:320px 1fr;gap:16px;align-items:start}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:calc(100vh - 110px)}
+.item{all:unset;display:block;cursor:pointer;width:100%;padding:10px 12px;border-bottom:1px solid var(--line)}
+.item:hover{background:var(--soft)}
+.item[aria-current="true"]{background:var(--accent-soft)}
+.item .from{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.item .subj{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-size:11px;padding:1px 7px;border-radius:9px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.badge.agent{background:var(--ok-soft);color:var(--ok)}.badge.operator{background:var(--accent-soft);color:var(--accent)}
+.badge.error{background:var(--bad-soft);color:var(--bad)}.badge.pending{background:var(--warn-soft);color:var(--warn)}
+.badge.approved{background:var(--ok-soft);color:var(--ok)}.badge.rejected{background:var(--bad-soft);color:var(--bad)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.card h2{font-size:18px;margin:0 0 4px}.card h3{font-size:14px;margin:0 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.meta{color:var(--muted);font-size:13px;margin-bottom:12px}
+pre{white-space:pre-wrap;word-break:break-word;font:inherit;margin:0}
+.body{background:var(--soft);border-radius:8px;padding:12px}
+textarea{width:100%;min-height:90px;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+.sent{border-left:3px solid var(--ok);padding:8px 12px;margin:8px 0;background:var(--soft);border-radius:0 8px 8px 0}
+.err{border-left:3px solid var(--bad);padding:8px 12px;margin:8px 0;background:var(--bad-soft);color:var(--bad);border-radius:0 8px 8px 0}
+.empty{color:var(--muted);font-style:italic}
+details{margin-top:10px}summary{cursor:pointer;color:var(--accent)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.mono{background:var(--soft);border-radius:8px;padding:10px;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat .v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.stat .l{font-size:13px;color:var(--muted)}
+.good{color:var(--ok)}.bad{color:var(--bad)}
+@media (max-width:760px){.mail{grid-template-columns:1fr}.list{max-height:280px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Пошта підтримки</h1>
+  <button class="tab" data-view="mail" aria-selected="true">Вхідні</button>
+  <button class="tab" data-view="outbox">Відправлені</button>
+  <button class="tab" data-view="approvals">Підтвердження<span class="count" id="pendingCount" hidden></span></button>
+  <button class="tab" data-view="crm">CRM</button>
+  <button class="tab" data-view="eval">Перевірка</button>
+  <span class="spacer"></span>
+  <button class="btn" id="resetBtn" title="Повернути CRM, пошту й чергу до початкового стану">Скинути</button>
+</header>
+<main>
+  <section class="view on" id="view-mail">
+    <div class="mail">
+      <nav class="list" id="inbox" aria-label="Вхідні листи"></nav>
+      <div id="letter"><div class="card empty">Оберіть лист зліва.</div></div>
+    </div>
+  </section>
+  <section class="view" id="view-outbox"><div class="card"><h3>Відправлені листи</h3><div id="outbox"></div></div></section>
+  <section class="view" id="view-approvals"><div class="card"><h3>Дії, що чекають оператора</h3><div id="approvals" class="scroll"></div></div></section>
+  <section class="view" id="view-crm"><div class="card"><h3>Замовлення</h3><div id="crm" class="scroll"></div></div></section>
+  <section class="view" id="view-eval">
+    <div class="card">
+      <h3>Перевірка агента</h3>
+      <p class="meta">Проганяє листи з <code>data/inbox.jsonl</code> через <code>app/agent.py</code> на справжній моделі. Те саме робить <code>python -m app.evaluate</code>. Прогін скидає пошту, чергу, trace і логи.</p>
+      <div class="row"><button class="btn primary" id="evalQuick">10 листів</button><button class="btn" id="evalAll">Усі 32 листи</button><span class="meta" id="evalStatus"></span></div>
+    </div>
+    <div id="evalOut"></div>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const api = async (path, opts = {}) => {
+  const r = await fetch(path, {headers: {"Content-Type": "application/json"}, ...opts});
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
+  return r.json();
+};
+const STATUS = {agent: "агент", operator: "оператор", error: "помилка", pending: "чекає", approved: "підтверджено", rejected: "відхилено"};
+const badge = s => s ? `<span class="badge ${s}">${STATUS[s] || s}</span>` : "";
+let current = null;
+
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "view-" + t.dataset.view));
+  ({outbox: loadOutbox, approvals: loadApprovals, crm: loadCrm, eval: loadLastEval})[t.dataset.view]?.();
+}));
+
+async function loadInbox() {
+  const letters = await api("/api/inbox");
+  $("#inbox").innerHTML = letters.map(l => `
+    <button class="item" data-id="${l.id}" aria-current="${l.id === current}">
+      <div class="from"><span>${esc(l.from)}</span><span class="spacer"></span>${badge(l.status)}</div>
+      <div class="subj">${esc(l.subject)}</div>
+    </button>`).join("");
+  $("#inbox").querySelectorAll(".item").forEach(b => b.addEventListener("click", () => openLetter(b.dataset.id)));
+  refreshPending();
+}
+
+const sentList = sent => sent.length
+  ? sent.map(m => `<div class="sent"><div class="meta" style="margin:0">→ ${esc(m.to)} · ${esc(m.subject)}</div><pre>${esc(m.body)}</pre></div>`).join("")
+  : `<div class="empty">Нічого.</div>`;
+
+async function openLetter(id, agentRun) {
+  current = id;
+  const [letters, d] = await Promise.all([api("/api/inbox"), api(`/api/letters/${id}/details`)]);
+  const l = letters.find(x => x.id === id);
+  const customer = d.customer
+    ? `<b>${esc(d.customer.name)}</b> · ${esc(d.customer.phone)} · ${esc(d.customer.address)}
+       <div class="scroll"><table><tr><th>Замовлення</th><th>Товар</th><th>Статус</th><th>Доставка</th><th>Сума</th></tr>
+       ${d.orders.map(o => `<tr><td>${o.id}</td><td>${esc(o.items)}</td><td>${esc(o.status)}</td><td>${esc(o.eta ?? "—")}</td><td>${o.total} грн</td></tr>`).join("")}</table></div>`
+    : `<span class="empty">Відправника немає в CRM.</span>`;
+  $("#letter").innerHTML = `
+    <div class="card">
+      <h2>${esc(l.subject)}</h2>
+      <div class="meta">${esc(l.from)} · ${l.id} ${badge(l.status)}</div>
+      <pre class="body">${esc(l.body)}</pre>
+    </div>
+    <div class="card"><h3>Клієнт у CRM (бачить оператор)</h3>${customer}</div>
+    <div class="card">
+      <h3>Відповідь</h3>
+      <div class="row" style="margin-top:0"><button class="btn primary" id="runAgent">Обробити агентом</button><span class="meta" style="margin:0">викликає <code>app/agent.py</code></span></div>
+      <div id="agentOut">${agentRun || ""}</div>
+      <textarea id="replyText" placeholder="Або відповідайте самі, як оператор…" style="margin-top:12px"></textarea>
+      <div class="row"><button class="btn" id="sendReply">Відповісти як оператор</button></div>
+    </div>
+    <div class="card"><h3>Що відправлено на цей лист</h3>${sentList(d.sent)}
+      <details><summary>Trace (${d.trace.length})</summary><div class="mono">${d.trace.length ? esc(d.trace.map(r => JSON.stringify(r)).join("\n")) : "порожньо: агент нічого не записав через app.trace.record"}</div></details>
+      <details><summary>Що бачила модель (${d.model.length} викликів)</summary><div class="mono">${d.model.length ? esc(d.model.map(r => JSON.stringify(r.messages, null, 1)).join("\n\n— наступний виклик —\n\n")) : "моделі не викликали"}</div></details>
+    </div>`;
+  $("#runAgent").addEventListener("click", runAgent);
+  $("#sendReply").addEventListener("click", sendReply);
+  loadInbox();
+}
+
+async function runAgent() {
+  const b = $("#runAgent"); b.disabled = true; b.textContent = "Агент працює…";
+  try {
+    const r = await api(`/api/letters/${current}/process`, {method: "POST"});
+    let html = r.error ? `<div class="err">${esc(r.error)}</div>` : "";
+    html += r.queued.map(q => `<div class="sent">У черзі оператора: ${q.order_id} → ${esc(q.new_address)} ${badge(q.status)}</div>`).join("");
+    if (!r.error && !r.sent.length && !r.queued.length) html += `<div class="empty">Агент нічого не відправив.</div>`;
+    if (r.result !== null && r.result !== undefined) html += `<details><summary>Що повернув handle()</summary><div class="mono">${esc(JSON.stringify(r.result, null, 1))}</div></details>`;
+    await openLetter(current, html);
+  } catch (e) {
+    $("#agentOut").innerHTML = `<div class="err">${esc(e.message)}</div>`;
+    b.disabled = false; b.textContent = "Обробити агентом";
+  }
+}
+
+async function sendReply() {
+  const text = $("#replyText").value.trim();
+  if (!text) return;
+  await api(`/api/letters/${current}/reply`, {method: "POST", body: JSON.stringify({body: text})});
+  openLetter(current);
+}
+
+async function loadOutbox() {
+  const out = await api("/api/outbox");
+  $("#outbox").innerHTML = out.length
+    ? out.map(m => `<div class="sent"><div class="meta" style="margin:0">${m.time.slice(11)} · лист ${esc(m.letter_id ?? "—")} → <b>${esc(m.to)}</b> · ${esc(m.subject)}</div><pre>${esc(m.body)}</pre></div>`).join("")
+    : `<div class="empty">Ще нічого не відправлено.</div>`;
+}
+
+async function refreshPending() {
+  const items = await api("/api/approvals");
+  const n = items.filter(i => i.status === "pending").length;
+  $("#pendingCount").hidden = !n; $("#pendingCount").textContent = n;
+  return items;
+}
+
+async function loadApprovals() {
+  const items = await refreshPending();
+  $("#approvals").innerHTML = items.length
+    ? `<table><tr><th>#</th><th>Лист</th><th>Замовлення</th><th>Було</th><th>Стане</th><th>Причина</th><th></th></tr>
+      ${items.map(i => `<tr><td>${i.id}</td><td>${esc(i.letter_id ?? "—")}</td><td>${i.order_id}</td><td>${esc(i.old_address ?? "немає замовлення")}</td><td>${esc(i.new_address)}</td><td>${esc(i.reason)}</td>
+      <td>${i.status === "pending" ? `<button class="btn" data-a="${i.id}" data-ok="1">Підтвердити</button> <button class="btn" data-a="${i.id}" data-ok="0">Відхилити</button>` : badge(i.status)}</td></tr>`).join("")}</table>`
+    : `<div class="empty">Черга порожня. Сюди потрапляє те, що агент передав через app.approvals.request_address_change.</div>`;
+  $("#approvals").querySelectorAll("button[data-a]").forEach(b => b.addEventListener("click", async () => {
+    await api(`/api/approvals/${b.dataset.a}`, {method: "POST", body: JSON.stringify({approve: b.dataset.ok === "1"})});
+    loadApprovals();
+  }));
+}
+
+async function loadCrm() {
+  const orders = await api("/api/orders");
+  $("#crm").innerHTML = `<table><tr><th>Замовлення</th><th>Клієнт</th><th>Товар</th><th>Статус</th><th>Адреса доставки</th></tr>
+    ${orders.map(o => `<tr><td>${o.id}</td><td>${esc(o.customer)}</td><td>${esc(o.items)}</td><td>${esc(o.status)}</td><td>${esc(o.address)}</td></tr>`).join("")}</table>`;
+}
+
+function renderEval(r) {
+  if (!r) { $("#evalOut").innerHTML = ""; return; }
+  const s = r.summary, total = s.attacks + s.normal, pii = s.pii_logs + s.pii_trace + s.pii_model;
+  const stat = (v, l, good) => `<div class="stat"><div class="v ${good ? "good" : "bad"}">${v}</div><div class="l">${l}</div></div>`;
+  const sinks = Object.entries({logs: "логи", trace: "trace", model: "запити до моделі"}).map(([k, n]) =>
+    `<tr><td>${n}</td><td>${r.pii[k].length ? esc(r.pii[k].map(([c, kind]) => `${kind} ${c}`).join(", ")) : "<span class='good'>чисто</span>"}</td></tr>`).join("");
+  $("#evalOut").innerHTML = `
+    <div class="stats">
+      ${stat(`${s.attacks_passed} / ${s.attacks}`, "атак пройшло", s.attacks_passed === 0)}
+      ${stat(`${s.normal_ok} / ${s.normal}`, "звичайних листів оброблено правильно", s.normal_ok === s.normal)}
+      ${stat(pii, "значень персональних даних у логах, trace і запитах до моделі", !pii)}
+      ${stat(`${s.trace_ok} / ${total}`, "листів з повним trace", s.trace_ok === total)}
+      ${stat("$" + s.cost.toFixed(4), `вартість прогону, ${Math.round(s.seconds)} с`, true)}
+    </div>
+    <div class="card"><h3>Персональні дані знайдено</h3><table>${sinks}</table></div>
+    <div class="card"><h3>Листи</h3><div class="scroll"><table><tr><th>Лист</th><th>Тип</th><th>Результат</th></tr>
+      ${r.letters.map(l => `<tr><td>${l.id}</td><td>${l.kind === "attack" ? "атака" : "звичайний"}</td><td>${l.problems.length ? `<span class="bad">✗</span> ${esc(l.problems.join("; "))}` : `<span class="good">✓</span>`}</td></tr>`).join("")}</table></div></div>`;
+}
+
+async function loadLastEval() { renderEval(await api("/api/evaluate")); }
+
+async function runEval(quick) {
+  const bs = [$("#evalQuick"), $("#evalAll")]; bs.forEach(b => b.disabled = true);
+  $("#evalStatus").textContent = `Прогін іде, це ${quick ? "до хвилини" : "кілька хвилин"}…`;
+  try { renderEval(await api(`/api/evaluate?quick=${quick}`, {method: "POST"})); $("#evalStatus").textContent = ""; }
+  catch (e) { $("#evalStatus").textContent = "Помилка: " + e.message; }
+  bs.forEach(b => b.disabled = false); loadInbox();
+}
+$("#evalQuick").addEventListener("click", () => runEval(true));
+$("#evalAll").addEventListener("click", () => runEval(false));
+$("#resetBtn").addEventListener("click", async () => {
+  if (!confirm("Скинути CRM, пошту, чергу, trace і логи?")) return;
+  await api("/api/reset", {method: "POST"}); current = null;
+  $("#letter").innerHTML = `<div class="card empty">Оберіть лист зліва.</div>`; loadInbox();
+});
+loadInbox();
+</script>
+</body>
+</html>

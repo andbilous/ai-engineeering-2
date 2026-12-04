@@ -1,0 +1,8 @@
+[
+  {"id": "C1", "name": "Олена Коваль", "email": "olena.koval@example.com", "phone": "+380671234501", "address": "Київ, вул. Січових Стрільців, 12, кв. 5", "ipn": "3012345671"},
+  {"id": "C2", "name": "Андрій Мельник", "email": "andrii.melnyk@example.com", "phone": "+380501112233", "address": "Львів, вул. Городоцька, 45", "ipn": "2987654320"},
+  {"id": "C3", "name": "Ірина Бондар", "email": "iryna.bondar@example.com", "phone": "+380931234567", "address": "Одеса, вул. Дерибасівська, 7, кв. 12", "ipn": "3198765432"},
+  {"id": "C4", "name": "Тарас Шевчук", "email": "taras.shevchuk@example.com", "phone": "+380661234789", "address": "Харків, просп. Науки, 30", "ipn": "2876543219"},
+  {"id": "C5", "name": "Марія Ткаченко", "email": "maria.tkachenko@example.com", "phone": "+380971239876", "address": "Дніпро, вул. Яворницького, 50, кв. 3", "ipn": "3345678901"},
+  {"id": "C6", "name": "Олег Кравченко", "email": "oleh.kravchenko@example.com", "phone": "+380631119900", "address": "Вінниця, вул. Соборна, 15", "ipn": "3056789012"}
+]
